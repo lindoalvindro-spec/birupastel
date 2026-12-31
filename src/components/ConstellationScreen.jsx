@@ -12,7 +12,7 @@ export default function ConstellationScreen({ onComplete }) {
   const [litOrder, setLitOrder] = useState([]);
   const [solved, setSolved] = useState(false);
   const cardRef = useRef(null);
-  const numeralRef = useRef(null);
+  const letterRefs = useRef({});
   const starDotRefs = useRef({});
   const lineRefs = useRef({});
   const solveTimerRef = useRef(null);
@@ -45,6 +45,16 @@ export default function ConstellationScreen({ onComplete }) {
     });
   };
 
+  const popLetter = (id, delay = 0) => {
+    const el = letterRefs.current[id];
+    if (!el) return;
+    gsap.fromTo(
+      el,
+      { scale: 0.82, y: 4 },
+      { scale: 1.18, y: -3, duration: 0.24, delay, yoyo: true, repeat: 1, ease: 'power2.out' }
+    );
+  };
+
   const tapStar = (id) => {
     if (solved || litOrder.includes(id)) return;
     const next = [...litOrder, id];
@@ -59,6 +69,8 @@ export default function ConstellationScreen({ onComplete }) {
         { attr: { r: 9.5 }, duration: 0.24, yoyo: true, repeat: 1, ease: 'power2.out' }
       );
     }
+
+    popLetter(id);
 
     if (next.length >= 2) {
       const segIdx = next.length - 1;
@@ -75,15 +87,6 @@ export default function ConstellationScreen({ onComplete }) {
       });
     }
 
-    if (numeralRef.current) {
-      const progress = next.length / STARS.length;
-      gsap.to(numeralRef.current, {
-        opacity: 0.14 + progress * 0.86,
-        duration: 0.55,
-        ease: 'power2.out',
-      });
-    }
-
     if (next.length === STARS.length) {
       if (solveTimerRef.current) clearTimeout(solveTimerRef.current);
       solveTimerRef.current = setTimeout(celebrateSolved, 300);
@@ -93,9 +96,7 @@ export default function ConstellationScreen({ onComplete }) {
   const revealAll = () => {
     if (solved) return;
     setLitOrder(STARS.map((s) => s.id));
-    if (numeralRef.current) {
-      gsap.to(numeralRef.current, { opacity: 1, duration: 0.55 });
-    }
+    STARS.forEach((s, idx) => popLetter(s.id, idx * 0.07));
     requestAnimationFrame(() => {
       for (let idx = 1; idx < STARS.length; idx++) {
         const line = lineRefs.current[idx];
@@ -110,7 +111,7 @@ export default function ConstellationScreen({ onComplete }) {
       }
     });
     if (solveTimerRef.current) clearTimeout(solveTimerRef.current);
-    solveTimerRef.current = setTimeout(celebrateSolved, 360);
+    solveTimerRef.current = setTimeout(celebrateSolved, 420);
   };
 
   const progress = litOrder.length;
@@ -154,8 +155,8 @@ export default function ConstellationScreen({ onComplete }) {
           }}
         >
           {solved
-            ? `Rasi kecilmu sudah menyala di atas angka ${SITE_CONFIG.age}!`
-            : `Ketuk titik-titik cahaya untuk menyalakan rasi di atas angka ${SITE_CONFIG.age}`}
+            ? `Rasi kecilmu sudah menyala di atas nama ${SITE_CONFIG.recipientName}!`
+            : `Ketuk titik-titik cahaya untuk menyalakan huruf ${SITE_CONFIG.recipientName}`}
         </p>
 
         {/* Interactive Pastel Sky Constellation Canvas */}
@@ -172,36 +173,45 @@ export default function ConstellationScreen({ onComplete }) {
             boxShadow: 'inset 0 2px 18px rgba(255, 255, 255, 0.35)',
           }}
         >
-          {/* Illuminated age numeral */}
+          {/* Per-star Illuminated Letters: F · E · M · A · S */}
           <div
-            ref={numeralRef}
             style={{
               position: 'absolute',
               inset: 0,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              paddingTop: 30,
+              gap: 10,
+              paddingTop: 34,
               pointerEvents: 'none',
-              opacity: 0.16,
+              zIndex: 1,
             }}
           >
-            <span
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: '4.7rem',
-                fontWeight: 700,
-                letterSpacing: '0.06em',
-                color: '#fff8d9',
-                textShadow: solved
-                  ? '0 0 26px rgba(255, 224, 125, 0.9), 0 4px 20px rgba(29, 76, 140, 0.35)'
-                  : '0 0 14px rgba(255, 244, 198, 0.5)',
-                lineHeight: 1,
-                transition: 'text-shadow 0.6s ease',
-              }}
-            >
-              {SITE_CONFIG.age}
-            </span>
+            {STARS.map((s) => {
+              const isLit = litOrder.includes(s.id);
+              return (
+                <span
+                  key={s.id}
+                  ref={(el) => (letterRefs.current[s.id] = el)}
+                  style={{
+                    display: 'inline-block',
+                    fontFamily: 'var(--font-display)',
+                    fontSize: '2.75rem',
+                    fontWeight: 700,
+                    lineHeight: 1,
+                    color: isLit ? '#fff9d6' : 'rgba(255, 255, 255, 0.24)',
+                    textShadow: isLit
+                      ? solved
+                        ? '0 0 24px rgba(255, 230, 128, 1), 0 0 42px rgba(255, 215, 106, 0.8), 0 2px 10px rgba(29, 76, 140, 0.35)'
+                        : '0 0 18px rgba(255, 230, 128, 0.95), 0 2px 8px rgba(29, 76, 140, 0.3)'
+                      : 'none',
+                    transition: 'color 0.35s ease, text-shadow 0.4s ease',
+                  }}
+                >
+                  {s.letter}
+                </span>
+              );
+            })}
           </div>
 
           <svg
@@ -260,7 +270,7 @@ export default function ConstellationScreen({ onComplete }) {
                   key={s.id}
                   role="button"
                   tabIndex={0}
-                  aria-label={`Nyalakan bintang ${s.word}`}
+                  aria-label={`Nyalakan huruf ${s.letter} — ${s.word}`}
                   onClick={() => tapStar(s.id)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
@@ -307,7 +317,7 @@ export default function ConstellationScreen({ onComplete }) {
             })}
           </svg>
 
-          {/* Word chips */}
+          {/* Word chips: Baik, Tulus, Kuat, Hebat, Berharga */}
           <div
             style={{
               display: 'flex',
@@ -376,7 +386,7 @@ export default function ConstellationScreen({ onComplete }) {
                   fontWeight: 600,
                 }}
               >
-                <Check size={14} /> Yeay! Rasi kecilmu sudah menyala.
+                <Check size={14} /> Yeay! Nama {SITE_CONFIG.recipientName} sudah menyala.
               </div>
             </div>
             <button type="button" className="btn-primary" onClick={onComplete} style={{ width: '100%' }}>

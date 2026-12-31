@@ -132,7 +132,7 @@ export default function OpenWhenScreen({ onNext }) {
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
-                  minHeight: 128,
+                  minHeight: 132,
                   color: 'inherit',
                 }}
               >
@@ -169,14 +169,16 @@ export default function OpenWhenScreen({ onNext }) {
                   </div>
                 </div>
 
-                <div style={{ marginTop: 18 }}>
+                <div style={{ marginTop: 16 }}>
                   <div
                     style={{
                       fontFamily: 'var(--font-display)',
-                      fontSize: '1.16rem',
-                      fontWeight: 600,
+                      fontSize: '1.02rem',
+                      fontWeight: 700,
                       color: 'var(--ink-deep)',
-                      lineHeight: 1.22,
+                      lineHeight: 1.24,
+                      letterSpacing: '0.03em',
+                      textTransform: 'uppercase',
                       marginBottom: 6,
                     }}
                   >
@@ -280,10 +282,12 @@ export default function OpenWhenScreen({ onNext }) {
               id="openwhen-modal-title"
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: '1.72rem',
-                fontWeight: 600,
+                fontSize: '1.46rem',
+                fontWeight: 700,
                 color: 'var(--ink-deep)',
-                lineHeight: 1.18,
+                lineHeight: 1.2,
+                letterSpacing: '0.04em',
+                textTransform: 'uppercase',
                 marginBottom: 4,
               }}
             >
@@ -298,7 +302,7 @@ export default function OpenWhenScreen({ onNext }) {
             <p
               className="text-serif-italic"
               style={{
-                fontSize: '1.16rem',
+                fontSize: '1.12rem',
                 lineHeight: 1.62,
                 color: 'var(--ink-deep)',
                 marginBottom: 20,

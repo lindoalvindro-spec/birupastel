@@ -33,7 +33,7 @@ export default function SplashScreen({ onStart }) {
 
   return (
     <div ref={wrapRef} className="stage" style={{ paddingTop: 40, paddingBottom: 42, textAlign: 'center' }}>
-      {/* Cute Nailong Waving Emblem + Floating Age Badge */}
+      {/* Cute Nailong Waving Halo Emblem */}
       <div
         ref={(el) => (itemsRef.current[0] = el)}
         style={{
@@ -76,65 +76,53 @@ export default function SplashScreen({ onStart }) {
           <circle cx="28" cy="162" r="3.2" fill="#ffd6e6" />
         </svg>
 
-        {/* Cute Waving Nailong GIF inside circular cloud frame */}
+        {/* Full Waving Halo Nailong GIF (uncropped paw!) */}
         <div
           className="nailong-frame nailong-frame--circle anim-float"
           style={{
-            width: 146,
-            height: 146,
+            width: 152,
+            height: 152,
             position: 'relative',
             zIndex: 2,
-            background: '#ffffff',
+            background: '#f6f6fa',
           }}
         >
-          <img src={SITE_CONFIG.gifs.wave} alt="Nailong melambai menyapa" />
+          <img
+            src={SITE_CONFIG.gifs.wave}
+            alt="Nailong melambai menyapa halo"
+            style={{
+              objectFit: 'contain',
+              objectPosition: 'center bottom',
+              transform: 'scale(1)',
+            }}
+          />
         </div>
 
-        {/* Floating Age Medallion Pill */}
+        {/* Cute Floating "Halo!" Speech Bubble */}
         <div
           style={{
             position: 'absolute',
-            bottom: 8,
-            right: 16,
+            top: 12,
+            right: 8,
             zIndex: 4,
             padding: '5px 12px',
-            borderRadius: 999,
-            background: 'linear-gradient(135deg, #fff8d6 0%, #ffe07d 100%)',
+            borderRadius: '999px 999px 999px 4px',
+            background: 'linear-gradient(135deg, #fff9dc 0%, #ffe07d 100%)',
             border: '2px solid #ffffff',
-            boxShadow: '0 8px 18px rgba(212, 154, 34, 0.28)',
-            display: 'flex',
-            alignItems: 'baseline',
-            gap: 4,
+            boxShadow: '0 8px 18px rgba(212, 154, 34, 0.25)',
+            fontSize: '0.74rem',
+            fontWeight: 700,
+            color: '#6b4700',
+            letterSpacing: '0.02em',
           }}
         >
-          <span
-            style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: '1.35rem',
-              fontWeight: 700,
-              lineHeight: 1,
-              color: '#5c3c00',
-            }}
-          >
-            {SITE_CONFIG.age}
-          </span>
-          <span
-            style={{
-              fontSize: '0.56rem',
-              fontWeight: 700,
-              letterSpacing: '0.1em',
-              textTransform: 'uppercase',
-              color: '#8a5d00',
-            }}
-          >
-            {SITE_CONFIG.recipientInitial} · {SITE_CONFIG.ageRoman}
-          </span>
+          Halo! 👋
         </div>
       </div>
 
       {/* Chapter Chip */}
       <div ref={(el) => (itemsRef.current[1] = el)} className="chip" style={{ opacity: 0, marginBottom: 14 }}>
-        <Sparkles size={11} /> Chapter {SITE_CONFIG.age} · Pastel Sky
+        <Sparkles size={11} /> New Year {SITE_CONFIG.year} · Pastel Sky
       </div>
 
       {/* Eyebrow & Name */}
@@ -158,7 +146,8 @@ export default function SplashScreen({ onStart }) {
             fontSize: '3.5rem',
             fontWeight: 700,
             lineHeight: 1.0,
-            letterSpacing: '0.02em',
+            letterSpacing: '0.08em',
+            textTransform: 'uppercase',
           }}
         >
           {SITE_CONFIG.recipientName}
@@ -190,7 +179,7 @@ export default function SplashScreen({ onStart }) {
             color: 'var(--ink-deep)',
           }}
         >
-          “Selamat sampai di usia {SITE_CONFIG.ageWord}, {SITE_CONFIG.recipientName}. Ambil waktumu sebentar — halaman biru pastel ini dibuat pelan-pelan khusus untukmu.”
+          “Halo pacal aku yang ganteng, aku minta waktu kamu sebentar buat buka halaman ini ya, soalnya aku udah bikinin ini buat kamu🩵”
         </p>
       </div>
 

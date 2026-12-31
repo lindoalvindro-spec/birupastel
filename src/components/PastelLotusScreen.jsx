@@ -239,7 +239,7 @@ export default function PastelLotusScreen({ onNext }) {
             textShadow: '0 2px 14px rgba(255, 255, 255, 0.95)',
           }}
         >
-          Untukmu, yang mekar indah di usia {SITE_CONFIG.ageWord}.
+          Untukmu, yang mekar di tahun baru {SITE_CONFIG.year}
         </p>
 
         <div ref={nextWrapRef} style={{ opacity: 0, pointerEvents: 'auto' }}>

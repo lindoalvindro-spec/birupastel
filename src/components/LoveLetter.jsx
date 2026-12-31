@@ -43,7 +43,7 @@ function LetterTab() {
         position: 'relative',
       }}
     >
-      {/* Cute Nailong Heart Keepsake Sticker (replaces vintage stamp!) */}
+      {/* Cute Nailong Heart Keepsake Sticker */}
       <div
         ref={(el) => (itemsRef.current[0] = el)}
         className="nailong-frame"
@@ -67,10 +67,11 @@ function LetterTab() {
           style={{
             fontFamily: 'var(--font-display)',
             fontSize: '1.9rem',
-            fontWeight: 600,
+            fontWeight: 700,
             color: 'var(--sky-blue-500)',
             lineHeight: 1.12,
             marginBottom: 4,
+            letterSpacing: '0.04em',
           }}
         >
           {content.salutation}
@@ -132,7 +133,7 @@ function LetterTab() {
         <p
           style={{
             fontFamily: 'var(--font-script)',
-            fontSize: '1.58rem',
+            fontSize: '1.52rem',
             color: 'var(--sky-blue-500)',
             marginBottom: 12,
           }}
@@ -425,7 +426,7 @@ export default function LoveLetter({ onNext }) {
           ref={envelopeRef}
           role="button"
           tabIndex={0}
-          aria-label={`Buka surat ulang tahun untuk ${SITE_CONFIG.recipientName}`}
+          aria-label={`Buka surat tahun baru untuk ${SITE_CONFIG.recipientName}`}
           onClick={openEnvelope}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
@@ -496,15 +497,16 @@ export default function LoveLetter({ onNext }) {
                   marginBottom: 4,
                 }}
               >
-                Chapter {SITE_CONFIG.age}
+                New Year {SITE_CONFIG.year}
               </span>
               <span
                 style={{
                   fontFamily: 'var(--font-display)',
                   fontSize: '1.55rem',
-                  fontWeight: 600,
+                  fontWeight: 700,
                   color: 'var(--ink-deep)',
                   lineHeight: 1.1,
+                  letterSpacing: '0.04em',
                 }}
               >
                 Untuk {SITE_CONFIG.recipientName}
@@ -599,8 +601,8 @@ export default function LoveLetter({ onNext }) {
               >
                 {SITE_CONFIG.recipientInitial}
               </span>
-              <span style={{ fontSize: '0.5rem', fontWeight: 700, letterSpacing: '0.16em', marginTop: 2 }}>
-                {SITE_CONFIG.ageRoman}
+              <span style={{ fontSize: '0.5rem', fontWeight: 700, letterSpacing: '0.14em', marginTop: 2 }}>
+                {SITE_CONFIG.year}
               </span>
             </div>
           </div>
@@ -609,9 +611,10 @@ export default function LoveLetter({ onNext }) {
             style={{
               fontFamily: 'var(--font-display)',
               fontSize: '2.15rem',
-              fontWeight: 600,
+              fontWeight: 700,
               color: 'var(--ink-deep)',
               marginBottom: 4,
+              letterSpacing: '0.04em',
             }}
           >
             Untuk {SITE_CONFIG.recipientName}
@@ -620,7 +623,7 @@ export default function LoveLetter({ onNext }) {
             className="text-serif-italic"
             style={{ fontSize: '1.08rem', color: 'var(--ink-soft)', marginBottom: 18 }}
           >
-            Pada hari pertamamu di usia {SITE_CONFIG.ageWord}
+            Pada awal perjalanan kita di tahun {SITE_CONFIG.year}
           </p>
 
           <span className="chip">{opening ? 'Membuka surat…' : 'Ketuk segel untuk membuka'}</span>
@@ -654,14 +657,14 @@ export default function LoveLetter({ onNext }) {
             <h1
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: '1.8rem',
+                fontSize: '1.72rem',
                 fontWeight: 600,
                 color: 'var(--ink-deep)',
-                lineHeight: 1.12,
+                lineHeight: 1.15,
                 marginBottom: 3,
               }}
             >
-              Selamat {SITE_CONFIG.age} Tahun, {SITE_CONFIG.recipientName}
+              Selamat Tahun Baru {SITE_CONFIG.year}, {SITE_CONFIG.recipientName}
             </h1>
             <p style={{ fontSize: '0.73rem', color: 'var(--ink-muted)' }}>
               Beberapa kata hangat yang dititipkan di bawah langit biru
@@ -721,7 +724,7 @@ export default function LoveLetter({ onNext }) {
           {tab === 'prayers' && <PrayersTab />}
 
           <button type="button" className="btn-primary" onClick={onNext} style={{ width: '100%', marginTop: 14 }}>
-            Lanjut ke Lilin ke-{SITE_CONFIG.age} <ArrowRight size={15} />
+            Lanjut ke Lilin Harapan <ArrowRight size={15} />
           </button>
         </div>
       )}

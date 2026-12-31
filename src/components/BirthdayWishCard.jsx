@@ -92,7 +92,7 @@ export default function BirthdayWishCard({ onNext }) {
                 style={{
                   position: 'absolute',
                   bottom: -2,
-                  right: -4,
+                  right: -6,
                   padding: '3px 9px',
                   borderRadius: 999,
                   background: 'linear-gradient(135deg, #fff5c8, #ffd76a)',
@@ -103,7 +103,7 @@ export default function BirthdayWishCard({ onNext }) {
                   boxShadow: '0 4px 10px rgba(186, 134, 24, 0.25)',
                 }}
               >
-                {SITE_CONFIG.recipientInitial} · {SITE_CONFIG.age}
+                {SITE_CONFIG.recipientInitial} · {SITE_CONFIG.year}
               </span>
             </div>
 
@@ -118,7 +118,7 @@ export default function BirthdayWishCard({ onNext }) {
                 marginBottom: 4,
               }}
             >
-              {SITE_CONFIG.age} Years of Light
+              Happy New Year {SITE_CONFIG.year}
             </p>
 
             <h1
@@ -129,6 +129,8 @@ export default function BirthdayWishCard({ onNext }) {
                 fontWeight: 700,
                 color: 'var(--ink-deep)',
                 lineHeight: 1.02,
+                letterSpacing: '0.06em',
+                textTransform: 'uppercase',
                 marginBottom: 12,
               }}
             >
@@ -140,14 +142,14 @@ export default function BirthdayWishCard({ onNext }) {
             <p
               className="wish-reveal text-serif-italic"
               style={{
-                fontSize: '1.05rem',
+                fontSize: '1.03rem',
                 lineHeight: 1.56,
                 color: 'var(--ink-soft)',
                 marginBottom: 16,
                 padding: '0 2px',
               }}
             >
-              “Selamat ulang tahun yang ke-{SITE_CONFIG.age}. Semoga langkahmu di babak baru ini selalu disertai kesehatan, hati yang tenang, mimpi-mimpi yang menemukan jalannya, dan kebahagiaan yang tidak buru-buru pergi.”
+              “Selamat tahun baru sayangku cintaku, semoga langkahmu di tahun depan selalu disertai dengan kebahagiaan, kesehatan, hari yang menyenangkan, hari yang penuh ketenangan, mimpi-mimpi yang perlahan menemukan jalannya dan kebahagiaan yang tak kunjung usai.”
             </p>
 
             <div className="wish-reveal">
@@ -160,16 +162,16 @@ export default function BirthdayWishCard({ onNext }) {
                   lineHeight: 1.45,
                 }}
               >
-                Dari seseorang yang selalu mendoakan yang terbaik untukmu
+                Dari aku yang selalu mendoakan hal-hal baik untuk kamu
               </p>
               <p
                 style={{
                   fontFamily: 'var(--font-script)',
-                  fontSize: '1.48rem',
+                  fontSize: '1.42rem',
                   color: 'var(--sky-blue-500)',
                 }}
               >
-                Happy {SITE_CONFIG.age}th Birthday, {SITE_CONFIG.recipientName}
+                Selamat tahun baru sayangku cintaku
               </p>
             </div>
           </div>

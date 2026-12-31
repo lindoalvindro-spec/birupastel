@@ -1,45 +1,45 @@
 import { SITE_CONFIG } from '../config/site';
 
 export const CONSTELLATION_STARS = [
-  { id: 0, x: 46, y: 108, word: 'Hangat' },
-  { id: 1, x: 96, y: 54, word: 'Tulus' },
-  { id: 2, x: 160, y: 34, word: 'Kuat' },
-  { id: 3, x: 224, y: 56, word: 'Tenang' },
-  { id: 4, x: 274, y: 110, word: 'Berharga' },
+  { id: 0, x: 46, y: 108, letter: 'F', word: 'Baik' },
+  { id: 1, x: 96, y: 54, letter: 'E', word: 'Tulus' },
+  { id: 2, x: 160, y: 34, letter: 'M', word: 'Kuat' },
+  { id: 3, x: 224, y: 56, letter: 'A', word: 'Hebat' },
+  { id: 4, x: 274, y: 110, letter: 'S', word: 'Berharga' },
 ];
 
 export function getLetterContent() {
-  const { recipientName, age, ageWord } = SITE_CONFIG;
+  const { recipientName, year } = SITE_CONFIG;
   return {
     salutation: `${recipientName},`,
-    opening: `Selamat ulang tahun yang ke-${age}.`,
+    opening: `Selamat tahun baru ${year}, sayang.`,
     paragraphsBeforeQuote: [
-      'Angka ini sering terdengar besar, seolah semuanya harus langsung jelas dan terarah begitu hari ini tiba. Padahal tidak perlu begitu. Tidak apa-apa kalau masih banyak hal yang belum punya jawaban, masih ada rencana yang berubah di tengah jalan, atau hari-hari tertentu terasa lebih berat dari biasanya.',
-      'Terima kasih sudah bertahan sejauh ini — melewati fase yang mungkin tidak selalu mudah, tetap tumbuh jadi pribadi yang hangat, dan tetap berjalan dengan caramu sendiri.',
+      'Pergantian tahun sering terasa cepat, seolah semuanya harus langsung jelas dan terarah begitu hari baru tiba. Padahal tidak perlu begitu. Tidak apa-apa kalau masih banyak hal yang belum punya jawaban, masih ada rencana yang berubah di tengah jalan, atau hari-hari tertentu terasa lebih berat dari biasanya.',
+      'Terima kasih sudah bertahan sejauh ini — melewati fase yang mungkin tidak selalu mudah, tetap tumbuh jadi pribadi yang hangat, baik, dan tetap berjalan dengan caramu sendiri.',
     ],
     quote: `“Kamu tidak harus selalu terlihat kuat atau serba tahu. Menjadi ${recipientName} yang jujur, yang berani mencoba lagi, dan yang tahu kapan harus istirahat sudah jauh lebih dari cukup.”`,
     paragraphsAfterQuote: [
-      `Semoga di babak ${ageWord} ini, dunia memperlakukanmu dengan sedikit lebih lembut. Semoga langkahmu bertemu orang-orang yang tepat, ruang yang membuatmu merasa aman, dan alasan-alasan sederhana untuk tetap tersenyum.`,
-      `Pelan-pelan saja, ya. Usia ${age} bukan perlombaan.`,
+      `Semoga di tahun ${year} ini, dunia memperlakukanmu dengan sedikit lebih lembut. Semoga langkahmu bertemu orang-orang yang tepat, ruang yang membuatmu merasa aman, dan alasan-alasan sederhana untuk tetap tersenyum.`,
+      'Pelan-pelan saja, ya. Hidup bukan perlombaan — dan aku akan selalu ada di sampingmu.',
     ],
-    signOff: `Selamat bertumbuh, ${recipientName}.`,
+    signOff: `Selamat melangkah di tahun baru, ${recipientName}.`,
     secretNote:
-      '“PS: Tidak penting dari siapa pesan ini datang. Yang penting, ada seseorang yang sungguh-sungguh mendoakan hal baik untukmu hari ini.”',
+      `“PS: Terima kasih sudah hadir dan jadi bagian paling berarti di hidupku. Di bawah langit biru ini, aku sungguh-sungguh mendoakan segala hal baik untukmu di tahun ${year}.”`,
   };
 }
 
 export function getHopesList() {
-  const { recipientName, age } = SITE_CONFIG;
+  const { recipientName, year } = SITE_CONFIG;
   return [
     {
       num: 'RUANG 01',
       title: 'Berani Memulai',
-      text: 'Semoga kamu selalu punya cukup keberanian untuk mencoba hal-hal yang diam-diam sudah lama kamu inginkan, tanpa terlalu takut pada salah langkah.',
+      text: `Semoga di tahun ${year} ini kamu selalu punya cukup keberanian untuk mencoba hal-hal yang diam-diam sudah lama kamu inginkan, tanpa terlalu takut pada salah langkah.`,
     },
     {
       num: 'RUANG 02',
       title: 'Tenang di Tengah Ramai',
-      text: 'Di antara bisingnya ekspektasi usia dewasa, semoga kamu selalu tahu jalan pulang ke hal-hal yang membuat pikiranmu kembali lega.',
+      text: 'Di antara padatnya hari dan berbagai ekspektasi, semoga kamu selalu tahu jalan pulang ke hal-hal yang membuat pikiranmu kembali lega.',
     },
     {
       num: 'RUANG 03',
@@ -49,7 +49,7 @@ export function getHopesList() {
     {
       num: 'RUANG 04',
       title: 'Bangga pada Diri Sendiri',
-      text: `Semoga suatu hari kamu menoleh ke belakang, melihat ${recipientName} di usia ${age} ini, dan tersenyum karena sadar kamu sudah melakukan yang terbaik.`,
+      text: `Semoga suatu hari kamu menoleh ke belakang, melihat ${recipientName} di awal tahun ${year} ini, dan tersenyum karena sadar kamu sudah melakukan yang terbaik.`,
     },
   ];
 }
@@ -66,33 +66,33 @@ export const OPEN_WHEN_ENVELOPES = [
   {
     id: 'tired',
     num: '01',
-    label: 'Buka saat lagi capek',
+    label: 'BUKA SAAT LAGI CAPEK',
     subtitle: 'Untuk hari yang terasa panjang',
     message:
-      'Tarik napas pelan. Taruh sebentar semua yang bukan kewajibanmu hari ini. Dunia masih akan di tempatnya besok — kamu berhak beristirahat.',
+      'Tarik napas pelan. Taruh sebentar semua yang bukan kewajibanmu hari ini. Dunia masih akan di tempatnya besok — kamu berhak beristirahat sayang, dan jangan lupa kamu punya aku.',
   },
   {
     id: 'doubt',
     num: '02',
-    label: 'Buka saat merasa ragu',
+    label: 'BUKA SAAT MERASA RAGU',
     subtitle: 'Saat langkah terasa goyah',
     message:
-      'Ingat berapa banyak hal yang dulu kamu pikir tidak akan bisa kamu lewati — dan lihat kamu sekarang, masih berdiri di sini dan tetap berjalan.',
+      'Ingat berapa banyak hal yang dulu kamu pikir tidak akan bisa kamu lewati — dan lihat kamu sekarang sayang, kamu masih bisa berdiri disini dan tetap berjalan dengan sisa energi yang kamu punya.',
   },
   {
     id: 'smile',
     num: '03',
-    label: 'Buka saat butuh senyum',
+    label: 'BUKA SAAT BUTUH SENYUM',
     subtitle: 'Untuk sedikit cahaya ringan',
     message:
-      'Semoga di mana pun kamu membaca ini, ada sesuatu yang enak buat dimakan, lagu bagus yang lewat, dan satu kabar kecil yang bikin harimu cerah.',
+      'Semoga dimanapun kamu membaca ini, ada sesuatu yang enak sedang kamu makan, lagu yang bagus saat kamu dengar, dan ingat moment bersamaku saat kita tertawa bersama.',
   },
   {
     id: 'alone',
     num: '04',
-    label: 'Buka saat merasa sendirian',
+    label: 'BUKA SAAT MERASA SENDIRIAN',
     subtitle: 'Saat hari terasa terlalu sepi',
     message:
-      'Kamu tidak harus melewati semuanya dalam diam. Di bawah langit biru yang sama, selalu ada doa yang diam-diam berpihak padamu.',
+      'Kamu jangan pernah merasa sendirian, kamu masih punya aku, kamu tidak harus melewati semuanya sendirian, aku akan temani kamu dalam keadaan apapun dan pasti selalu ada doa yang diam-diam berpihak padamu.',
   },
 ];

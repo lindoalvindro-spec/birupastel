@@ -15,7 +15,7 @@ export default function BirthdayCake({ onNext }) {
   const smokeRef = useRef([]);
   const blowTimerRef = useRef(null);
 
-  const digits = String(SITE_CONFIG.age).split('');
+  const candleLetters = String(SITE_CONFIG.candleLabel || SITE_CONFIG.recipientInitial).split('');
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -146,14 +146,15 @@ export default function BirthdayCake({ onNext }) {
         <h2
           style={{
             fontFamily: 'var(--font-display)',
-            fontSize: '2.1rem',
-            fontWeight: 600,
+            fontSize: lit ? '2.1rem' : '1.78rem',
+            fontWeight: 700,
             color: 'var(--ink-deep)',
-            lineHeight: 1.1,
+            lineHeight: 1.15,
             marginBottom: 8,
+            letterSpacing: lit ? '0.01em' : '0.03em',
           }}
         >
-          {lit ? 'Buat Satu Permohonan' : 'Yeay! Selamat Ulang Tahun!'}
+          {lit ? 'Buat Satu Permohonan' : 'YEAY! HAPPY NEW YEAR SAYANGKU!'}
         </h2>
 
         <p
@@ -171,7 +172,7 @@ export default function BirthdayCake({ onNext }) {
             : 'Semoga setiap doa baikmu diam-diam mulai bekerja.'}
         </p>
 
-        {/* Celebration Nailong Dancing GIF revealed when candles are blown out! */}
+        {/* Celebration Nailong Dancing GIF revealed when candle is blown out */}
         {!lit ? (
           <div style={{ marginBottom: 16 }}>
             <div
@@ -183,19 +184,19 @@ export default function BirthdayCake({ onNext }) {
                 borderRadius: 24,
               }}
             >
-              <img src={SITE_CONFIG.gifs.dance} alt="Nailong berjoget merayakan ulang tahun" />
+              <img src={SITE_CONFIG.gifs.dance} alt="Nailong berjoget merayakan tahun baru" />
             </div>
             <div className="chip chip--butter">
-              Lilin ke-{SITE_CONFIG.age} sudah padam ✦
+              Lilin harapan sudah padam ✦
             </div>
           </div>
         ) : (
-          /* Pastel Sky-Blue & Whipped Cream Cake */
+          /* Pastel Sky-Blue & Whipped Cream Cake with single F candle and clean cake body */
           <div
             ref={cakeRef}
             role="button"
             tabIndex={0}
-            aria-label={`Tiup lilin ulang tahun ke-${SITE_CONFIG.age}`}
+            aria-label="Tiup lilin harapan"
             onClick={blowCandles}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
@@ -227,7 +228,7 @@ export default function BirthdayCake({ onNext }) {
               }}
             />
 
-            {/* Numeral Candles */}
+            {/* Single Letter Candle "F" */}
             <div
               style={{
                 position: 'absolute',
@@ -240,9 +241,9 @@ export default function BirthdayCake({ onNext }) {
                 zIndex: 8,
               }}
             >
-              {digits.map((digit, i) => (
+              {candleLetters.map((char, i) => (
                 <div
-                  key={`${digit}-${i}`}
+                  key={`${char}-${i}`}
                   style={{
                     position: 'relative',
                     display: 'flex',
@@ -309,11 +310,11 @@ export default function BirthdayCake({ onNext }) {
                   {/* Wick */}
                   <div style={{ width: 2, height: 6, background: '#a07834', borderRadius: 2 }} />
 
-                  {/* Butter-Gold Numeral Candle */}
+                  {/* Butter-Gold Letter Candle F */}
                   <div
                     style={{
                       fontFamily: 'var(--font-display)',
-                      fontSize: '2.9rem',
+                      fontSize: '3.05rem',
                       fontWeight: 700,
                       lineHeight: 0.84,
                       background: 'linear-gradient(180deg, #ffe792 0%, #f0b429 60%, #c68612 100%)',
@@ -324,7 +325,7 @@ export default function BirthdayCake({ onNext }) {
                       userSelect: 'none',
                     }}
                   >
-                    {digit}
+                    {char}
                   </div>
                 </div>
               ))}
@@ -385,7 +386,7 @@ export default function BirthdayCake({ onNext }) {
               ))}
             </div>
 
-            {/* Bottom Tier (Creamy Vanilla & Navy Script) */}
+            {/* Bottom Tier (Clean Creamy Vanilla — no text!) */}
             <div
               style={{
                 position: 'absolute',
@@ -398,25 +399,9 @@ export default function BirthdayCake({ onNext }) {
                 background: 'linear-gradient(180deg, #ffffff 0%, #f3f9ff 65%, #dceeff 100%)',
                 border: '1.5px solid rgba(157, 207, 255, 0.55)',
                 boxShadow: 'inset 0 3px 10px rgba(255, 255, 255, 0.9), 0 12px 24px rgba(64, 124, 196, 0.18)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                paddingTop: 6,
                 zIndex: 3,
               }}
-            >
-              <span
-                style={{
-                  fontFamily: 'var(--font-script)',
-                  fontSize: '1.36rem',
-                  fontWeight: 700,
-                  color: '#24528a',
-                  letterSpacing: '0.01em',
-                }}
-              >
-                Happy {SITE_CONFIG.age}th, {SITE_CONFIG.recipientName}
-              </span>
-            </div>
+            />
 
             {/* Butter-Gold Cake Stand Plate */}
             <div

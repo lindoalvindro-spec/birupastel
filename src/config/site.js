@@ -1,18 +1,16 @@
-// Ubah data di sini nanti sesuai detail client (nama, usia, PIN, lagu, dan GIF)
 export const SITE_CONFIG = {
-  recipientName: 'Laras',
-  recipientInitial: 'L',
-  age: 18,
-  ageWord: 'delapan belas',
-  ageRoman: 'XVIII',
-  pin: '140426',
+  recipientName: 'FEMAS',
+  recipientInitial: 'F',
+  year: 2027,
+  candleLabel: 'F',
+  pin: '151026',
   senderSignOff: 'Dari balik langit biru pastel',
   // Taruh file MP3 di public/bgm.mp3 lalu ganti judul & artis di bawah.
   // Kalau belum ada lagu, pemutar musik otomatis tersembunyi tanpa error.
   audio: {
     src: '/bgm.mp3',
     title: 'Lagu Pilihan',
-    artist: 'Pastel Sky · Birthday Edition',
+    artist: 'Pastel Sky · 2027',
   },
   gifs: {
     wave: '/gifs/nailong-wave.gif',

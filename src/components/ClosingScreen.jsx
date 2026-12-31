@@ -37,16 +37,12 @@ function PastelLineArtLotus() {
       <circle cx="110" cy="82" r="54" fill="url(#pastelCenterGlow)" />
       <ellipse cx="110" cy="120" rx="68" ry="6" fill="none" stroke="rgba(94, 166, 242, 0.35)" strokeWidth="1" />
       <ellipse cx="110" cy="120" rx="42" ry="4" fill="none" stroke="rgba(230, 169, 46, 0.45)" strokeWidth="0.9" />
-      {/* Mint sepals */}
       <path d="M110 112 C60 118, 34 106, 24 90 C54 88, 86 100, 110 112 Z" fill="rgba(128, 206, 198, 0.32)" stroke="#5fa8a3" strokeWidth="1.1" />
       <path d="M110 112 C160 118, 186 106, 196 90 C166 88, 134 100, 110 112 Z" fill="rgba(128, 206, 198, 0.32)" stroke="#5fa8a3" strokeWidth="1.1" />
-      {/* Sky-blue outer petals */}
       <path d="M110 110 C64 108, 38 86, 34 62 C62 66, 88 86, 110 110 Z" fill="rgba(142, 197, 252, 0.28)" stroke="url(#pastelStrokeOuter)" strokeWidth="1.3" />
       <path d="M110 110 C156 108, 182 86, 186 62 C158 66, 132 86, 110 110 Z" fill="rgba(142, 197, 252, 0.28)" stroke="url(#pastelStrokeOuter)" strokeWidth="1.3" />
-      {/* Soft baby-blue mid petals */}
       <path d="M110 110 C78 94, 62 60, 68 32 C88 48, 102 76, 110 110 Z" fill="rgba(217, 238, 255, 0.52)" stroke="url(#pastelStrokeMid)" strokeWidth="1.3" />
       <path d="M110 110 C142 94, 158 60, 152 32 C132 48, 118 76, 110 110 Z" fill="rgba(217, 238, 255, 0.52)" stroke="url(#pastelStrokeMid)" strokeWidth="1.3" />
-      {/* Butter-gold center petal */}
       <path d="M110 110 C92 80, 92 36, 110 14 C128 36, 128 80, 110 110 Z" fill="rgba(255, 240, 186, 0.45)" stroke="url(#pastelStrokeCenter)" strokeWidth="1.4" />
       <circle cx="110" cy="80" r="4.5" fill="#ffd76a" />
     </svg>
@@ -150,7 +146,7 @@ export default function ClosingScreen({ onRestart }) {
             className="text-serif-italic"
             style={{ fontSize: '1rem', color: 'var(--ink-deep)', lineHeight: 1.48 }}
           >
-            “Teratai tumbuh tenang di atas air dan tetap mekar bersih saat waktunya tiba — simbol ketenangan, keceriaan, dan awal baru yang manis di usia {SITE_CONFIG.ageWord}.”
+            “Teratai tumbuh tenang di atas air dan tetap mekar bersih saat waktunya tiba — simbol ketenangan, keceriaan, dan awal baru yang manis di tahun {SITE_CONFIG.year}.”
           </p>
         </div>
 
@@ -162,7 +158,7 @@ export default function ClosingScreen({ onRestart }) {
             marginBottom: 14,
           }}
         >
-          Bunga di awal tadi tidak akan layu — sama seperti doa baik yang hari ini dititipkan untukmu. Selamat memasuki usia {SITE_CONFIG.age} tahun, {SITE_CONFIG.recipientName}. Semoga hal-hal baik datang tepat pada waktunya, dan mekar dengan cara yang paling indah.
+          Bunga di awal tadi tidak akan layu — sama seperti doa baik yang hari ini dititipkan untukmu. Selamat menyambut tahun baru {SITE_CONFIG.year}, {SITE_CONFIG.recipientName}. Semoga hal-hal baik datang tepat pada waktunya, dan mekar dengan cara yang paling indah.
         </p>
 
         <div className="pastel-divider" style={{ marginBottom: 12 }} />
