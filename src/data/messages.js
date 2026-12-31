@@ -59,7 +59,7 @@ export const PRAYERS_LIST = [
   'Semoga setiap doa-doa kecil yang kamu panjatkan pelan-pelan menemukan jalannya untuk terkabul.',
   'Semoga kamu terus diberikan kesempatan yang baik dan sepadan dengan usahamu.',
   'Semoga kamu selalu diberikan hati yang kuat untuk menghadapi semua hal-hal tidak baik didepan sana.',
-  'Semoga ditahun berikutnya kamu tetap menjadi orang yang selalu cerita dan bahagia.',
+  'Semoga ditahun berikutnya kamu tetap menjadi orang yang selalu ceria dan bahagia.',
 ];
 
 export const OPEN_WHEN_ENVELOPES = [
