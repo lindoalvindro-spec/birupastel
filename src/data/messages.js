@@ -49,7 +49,7 @@ export function getHopesList() {
     {
       num: 'RUANG 04',
       title: 'Bangga pada Diri Sendiri',
-      text: `Semoga suatu hari kamu menoleh ke belakang, melihat ${recipientName} di awal tahun ${year} ini, dan tersenyum karena sadar kamu sudah melakukan yang terbaik.`,
+      text: 'Semoga suatu hari nanti kamu menoleh kebelakang melihat diri kamu di tahun 2026, kamu bisa tersenyum di tahun 2027 karna kamu sadar kamu sudah melakukan yang terbaik sampai sejauh ini.',
     },
   ];
 }
