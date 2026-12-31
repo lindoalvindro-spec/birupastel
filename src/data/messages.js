@@ -55,11 +55,11 @@ export function getHopesList() {
 }
 
 export const PRAYERS_LIST = [
-  'Semoga tubuh dan pikiranmu selalu diberi kesehatan, bahkan di hari-hari yang padat sekalipun.',
-  'Semoga setiap doa kecil yang jarang kamu ceritakan pelan-pelan menemukan jalannya untuk terkabul.',
-  'Semoga kamu selalu dipertemukan dengan kesempatan baik yang sepadan dengan usahamu.',
-  'Semoga hatimu tetap ringan, lembut, dan tidak kehilangan rasa penasaran pada hal-hal indah di depan.',
-  'Semoga di tahun-tahun berikutnya, kamu tetap menemukan banyak hal kecil yang membuatmu bersyukur sudah sampai di sini.',
+  'Semoga kamu terus diberikan kesehatan bahkan saat hari-hari kamu terasa berat sekalipun.',
+  'Semoga setiap doa-doa kecil yang kamu panjatkan pelan-pelan menemukan jalannya untuk terkabul.',
+  'Semoga kamu terus diberikan kesempatan yang baik dan sepadan dengan usahamu.',
+  'Semoga kamu selalu diberikan hati yang kuat untuk menghadapi semua hal-hal tidak baik didepan sana.',
+  'Semoga ditahun berikutnya kamu tetap menjadi orang yang selalu cerita dan bahagia.',
 ];
 
 export const OPEN_WHEN_ENVELOPES = [
