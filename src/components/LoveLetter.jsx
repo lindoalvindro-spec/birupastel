@@ -7,18 +7,17 @@ import { playEnvelopeOpen, playSoftTap } from '../utils/soundFx';
 
 function LetterTab() {
   const wrapRef = useRef(null);
-  const itemsRef = useRef([]);
   const [showSecret, setShowSecret] = useState(false);
   const content = getLetterContent();
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline();
-      tl.fromTo(wrapRef.current, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.42, ease: 'power2.out' });
+      tl.fromTo(wrapRef.current, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' });
       tl.fromTo(
-        itemsRef.current.filter(Boolean),
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, stagger: 0.08, duration: 0.45, ease: 'power2.out' },
+        '.letter-item',
+        { opacity: 0, y: 8 },
+        { opacity: 1, y: 0, stagger: 0.04, duration: 0.38, ease: 'power2.out' },
         '-=0.22'
       );
     }, wrapRef);
@@ -35,7 +34,7 @@ function LetterTab() {
         padding: '18px 16px',
         borderRadius: 20,
         border: '1.5px solid rgba(126, 183, 245, 0.34)',
-        maxHeight: '45vh',
+        maxHeight: '46vh',
         overflowY: 'auto',
         lineHeight: 1.72,
         fontSize: '0.82rem',
@@ -45,8 +44,7 @@ function LetterTab() {
     >
       {/* Cute Nailong Heart Keepsake Sticker */}
       <div
-        ref={(el) => (itemsRef.current[0] = el)}
-        className="nailong-frame"
+        className="letter-item nailong-frame"
         style={{
           float: 'right',
           marginLeft: 12,
@@ -62,7 +60,7 @@ function LetterTab() {
       </div>
 
       {/* Salutation */}
-      <div ref={(el) => (itemsRef.current[1] = el)} style={{ marginBottom: 14 }}>
+      <div className="letter-item" style={{ marginBottom: 14 }}>
         <h3
           style={{
             fontFamily: 'var(--font-display)',
@@ -82,14 +80,14 @@ function LetterTab() {
       </div>
 
       {content.paragraphsBeforeQuote.map((para, idx) => (
-        <p key={idx} ref={(el) => (itemsRef.current[2 + idx] = el)} style={{ marginBottom: 14 }}>
+        <p key={`before-${idx}`} className="letter-item" style={{ marginBottom: 13 }}>
           {para}
         </p>
       ))}
 
       {/* Highlight Quote */}
       <div
-        ref={(el) => (itemsRef.current[4] = el)}
+        className="letter-item"
         style={{
           margin: '16px 0',
           padding: '14px 15px',
@@ -104,7 +102,7 @@ function LetterTab() {
           <p
             className="text-serif-italic"
             style={{
-              fontSize: '1.08rem',
+              fontSize: '1.05rem',
               color: 'var(--ink-deep)',
               lineHeight: 1.55,
               fontWeight: 500,
@@ -116,14 +114,14 @@ function LetterTab() {
       </div>
 
       {content.paragraphsAfterQuote.map((para, idx) => (
-        <p key={idx} ref={(el) => (itemsRef.current[5 + idx] = el)} style={{ marginBottom: 14 }}>
+        <p key={`after-${idx}`} className="letter-item" style={{ marginBottom: 13 }}>
           {para}
         </p>
       ))}
 
       {/* Sign-off */}
       <div
-        ref={(el) => (itemsRef.current[7] = el)}
+        className="letter-item"
         style={{
           textAlign: 'center',
           paddingTop: 14,
